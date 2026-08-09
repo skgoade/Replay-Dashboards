@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Replay Baseball Leaderboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="stage">
+    <header class="board-header">
+      <img src="/assets/RBI_Logo.jpg" alt="Replay Baseball" class="logo" />
+      <div class="titles">
+        <h1>REPLAY BASEBALL</h1>
+        <p id="metric-title">Top Bat Speed</p>
+      </div>
+      <div class="meta">
+        <div id="window-label">Last 30 days</div>
+        <div id="clock"></div>
+      </div>
+    </header>
+
+    <section class="spotlight" id="spotlight">
+      <div class="spot-card" id="spot-primary">
+        <div class="spot-label">Spotlight</div>
+        <div class="spot-name">—</div>
+        <div class="spot-value">—</div>
+      </div>
+      <div class="spot-card secondary" id="spot-secondary">
+        <div class="spot-label">Most Improved</div>
+        <div class="spot-name">—</div>
+        <div class="spot-value">—</div>
+      </div>
+    </section>
+
+    <section class="board-body">
+      <ol id="rank-list" class="rank-list"></ol>
+    </section>
+
+    <footer class="board-footer">
+      <span>Train hard. Compete. Come back.</span>
+      <span id="refresh-note">Auto-refresh 30s</span>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

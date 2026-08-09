@@ -1,0 +1,43 @@
+# From repo root:
+#   gcloud builds submit --config cloudbuild.yaml .
+
+substitutions:
+  _SERVICE_NAME: replay-dashboards
+  _REGION: us-east4
+
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -t
+      - gcr.io/$PROJECT_ID/${_SERVICE_NAME}
+      - .
+
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - gcr.io/$PROJECT_ID/${_SERVICE_NAME}
+
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - ${_SERVICE_NAME}
+      - --image=gcr.io/$PROJECT_ID/${_SERVICE_NAME}
+      - --region=${_REGION}
+      - --platform=managed
+      - --allow-unauthenticated
+      - --memory=1Gi
+      - --cpu=1
+      - --max-instances=5
+      - --set-env-vars=DB_PORT=3306
+      - --set-secrets=DB_HOST=DB_HOST:latest,DB_USER=DB_USER:latest,DB_PASS=DB_PASS:latest,DB_NAME_PROD=DB_NAME_PROD:latest
+      # Optional after first deploy:
+      #   gcloud run services update replay-dashboards --region=us-east4 \
+      #     --set-secrets=COACH_DASHBOARD_PASSWORD=COACH_DASHBOARD_PASSWORD:latest,FLASK_SECRET_KEY=FLASK_SECRET_KEY:latest
+
+images:
+  - gcr.io/$PROJECT_ID/${_SERVICE_NAME}
+
+timeout: 1200s

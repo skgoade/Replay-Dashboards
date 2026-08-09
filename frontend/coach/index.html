@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Replay Coach Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="login-gate" class="login-gate hidden">
+    <form id="login-form" class="login-card">
+      <img src="/assets/RBI_Logo.jpg" alt="Replay Baseball" class="logo" />
+      <h1>Coach Dashboard</h1>
+      <p>Enter the shared staff password</p>
+      <input type="password" id="password" placeholder="Password" autocomplete="current-password" />
+      <button type="submit">Sign in</button>
+      <p id="login-error" class="error"></p>
+    </form>
+  </div>
+
+  <div id="app" class="hidden">
+    <header class="topbar">
+      <div class="brand">
+        <img src="/assets/RBI_Logo.jpg" alt="" class="logo-sm" />
+        <div>
+          <strong>Replay Coach Intelligence</strong>
+          <span class="muted">PlayerDev · live</span>
+        </div>
+      </div>
+      <nav class="tabs">
+        <button data-view="growth" class="tab active">Player growth</button>
+        <button data-view="table" class="tab">Roster table</button>
+        <button data-view="flags" class="tab">Low-hanging fruit</button>
+      </nav>
+      <button id="logout" class="ghost">Log out</button>
+    </header>
+
+    <section class="filters">
+      <label>Search <input type="search" id="q" placeholder="Player name" /></label>
+      <label>Class
+        <select id="class">
+          <option value="">All</option>
+        </select>
+      </label>
+      <label>From <input type="date" id="from" /></label>
+      <label>To <input type="date" id="to" /></label>
+      <button id="apply">Apply</button>
+      <span id="status" class="muted"></span>
+    </section>
+
+    <main>
+      <section id="view-growth" class="view">
+        <aside class="player-list" id="player-list"></aside>
+        <div class="growth-main">
+          <h2 id="selected-player">Select a player</h2>
+          <div class="chart-grid">
+            <div class="chart-card"><h3>Bat speed (mph)</h3><canvas id="chart-bat"></canvas></div>
+            <div class="chart-card"><h3>Exit velo (mph)</h3><canvas id="chart-ev"></canvas></div>
+            <div class="chart-card"><h3>Attack angle (deg)</h3><canvas id="chart-aa"></canvas></div>
+            <div class="chart-card"><h3>Rotational accel (g)</h3><canvas id="chart-rot"></canvas></div>
+            <div class="chart-card"><h3>On-plane efficiency (%)</h3><canvas id="chart-plane"></canvas></div>
+            <div class="chart-card"><h3>CMJ jump height</h3><canvas id="chart-cmj"></canvas></div>
+            <div class="chart-card"><h3>IMTP peak force / BM</h3><canvas id="chart-imtp"></canvas></div>
+          </div>
+          <div class="assessments">
+            <h3>HEAT assessments</h3>
+            <ul id="assessment-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-table" class="view hidden">
+        <div class="table-wrap">
+          <table id="roster-table">
+            <thead>
+              <tr>
+                <th data-sort="player_name">Player</th>
+                <th data-sort="class">Class</th>
+                <th data-sort="bat_speed_mph">Bat spd</th>
+                <th data-sort="delta_bat_speed_mph">Δ Bat</th>
+                <th data-sort="exit_velo_mph">Exit velo</th>
+                <th data-sort="delta_exit_velo_mph">Δ EV</th>
+                <th data-sort="peak_hand_speed_mph">Hand spd</th>
+                <th data-sort="rotational_acceleration_g">Rot g</th>
+                <th data-sort="swing_count">Swings</th>
+                <th data-sort="last_swing">Last swing</th>
+                <th data-sort="last_assessment">Last HEAT</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="view-flags" class="view hidden">
+        <div id="flags-list" class="flags-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
